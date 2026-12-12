@@ -9,7 +9,15 @@ const dist = path.dirname(output);
 const release = path.join(projectRoot, 'releases', 'leben-in-deutschland-trainer.html');
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 let css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
-const questions = fs.readFileSync(path.join(root, 'questions.js'), 'utf8');
+const questionSource = fs.readFileSync(path.join(root, 'questions.js'), 'utf8');
+const questionData = JSON.parse(questionSource.replace(/^const Q=/, '').replace(/;\s*$/, ''));
+for (const question of questionData) {
+  if (question.image?.startsWith('./images/')) {
+    const imagePath = path.join(root, question.image.slice(2));
+    question.image = `data:image/png;base64,${fs.readFileSync(imagePath).toString('base64')}`;
+  }
+}
+const questions = `const Q=${JSON.stringify(questionData)};`;
 const js = fs.readFileSync(path.join(root, 'app.js'), 'utf8').replace(/^const Q=\[[\s\S]*?\]\.map\(\(x,i\)=>\(\{id:i\+1,de:x\[0\],pt:x\[1\],answers:x\[2\],correct:x\[3\],category:x\[4\]\}\)\);\n/, '');
 
 html = html

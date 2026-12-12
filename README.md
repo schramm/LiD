@@ -203,6 +203,8 @@ Como o armazenamento pertence ao navegador e à origem do arquivo, abrir o HTML 
 
 `correct` é o índice da resposta correta na ordem original, de 0 a 3. A ordem visual aleatória fica registrada em cada entrada do histórico para que, ao voltar, a questão mantenha a mesma disposição.
 
+As imagens das questões 21, 55, 70, 130, 176, 181, 187, 209, 216, 226 e 235, além das questões da Baviera 301 e 310, vêm do catálogo de perguntas de [Einbürgerungstest-online.de](https://www.einbuergerungstest-online.de/fragen). Os arquivos ficam em `source/images/` e o build os incorpora ao HTML para manter o uso offline. As questões bávaras 301 e 310 correspondem às questões 311 e 318 do catálogo da fonte.
+
 ### Particularidade do build atual
 
 O início de `source/app.js` ainda contém um pequeno conjunto legado de questões usado durante o primeiro protótipo. O script de build remove esse bloco e injeta `source/questions.js`, que contém as 310 questões. Portanto, para testar o aplicativo completo, use sempre `npm run build` ou `npm run dev`; não abra `source/index.html` diretamente.
