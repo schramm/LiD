@@ -1,0 +1,7 @@
+{
+  "editor.formatOnSave": false,
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "html.validate.scripts": true,
+  "javascript.validate.enable": true
+}
